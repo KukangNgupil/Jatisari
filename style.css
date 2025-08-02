@@ -1,0 +1,259 @@
+/* style.css */
+
+/* --- Import Font (Opsional, tapi disarankan) --- */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
+
+/* --- Variabel Warna (Palet 1) --- */
+:root {
+    --putih: #FFFFFF; /* 60% Dominan */
+    --biru-tua: #003366; /* 30% Sekunder */
+    --biru-langit: #6699CC; /* 10% Aksen */
+    --abu-netral: #CCCCCC;
+    --teks-gelap: #333333;
+}
+
+/* --- Reset & Aturan Dasar --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--putih);
+    color: var(--teks-gelap);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+h1, h2, h3 {
+    color: var(--biru-tua);
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: var(--biru-langit);
+}
+
+/* --- Header & Navigasi --- */
+header {
+    background-color: var(--biru-tua);
+    color: var(--putih);
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0; /* Override padding for header container */
+}
+
+header .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+header nav a {
+    color: var(--putih);
+    margin: 0 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+}
+
+header nav a:hover, header nav a.active {
+    border-bottom-color: var(--biru-langit); /* Aksen saat hover */
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--biru-tua);
+    color: var(--putih);
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 2rem;
+}
+
+footer a {
+    color: var(--putih);
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* --- Komponen Umum --- */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--biru-tua);
+    color: var(--putih);
+}
+
+.btn-primary:hover {
+    background-color: #004488; /* Sedikit lebih cerah dari biru tua */
+}
+
+.card {
+    background: var(--putih);
+    border: 1px solid var(--abu-netral);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    border: 1px solid var(--abu-netral);
+    text-align: left;
+}
+
+table thead th {
+    background-color: var(--biru-tua);
+    color: var(--putih);
+    font-weight: bold;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+table tbody tr:nth-of-type(even) {
+    background-color: #f4f8ff; /* Warna latar sangat muda */
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Styling untuk Tombol Hamburger */
+.hamburger {
+    display: none; /* Sembunyikan di layar besar (desktop) */
+    flex-direction: column;
+    justify-content: space-around;
+    width: 2rem;
+    height: 2rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 10;
+}
+
+.hamburger-line {
+    width: 2rem;
+    height: 0.25rem;
+    background-color: white;
+    border-radius: 10px;
+}
+
+
+/* Terapkan Media Query untuk layar TABL ET ke bawah (lebar maksimal 768px) */
+@media (max-width: 768px) {
+
+    /* Atur ulang ukuran font agar tidak terlalu besar */
+    h1 {
+        font-size: 2.2rem;
+    }
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    /* Ubah tampilan header */
+    header .container {
+        /* Tetap atur agar logo dan tombol hamburger sejajar */
+        justify-content: space-between;
+    }
+
+    /* Sembunyikan navigasi desktop dan tampilkan tombol hamburger */
+    header nav {
+        display: none; /* Sembunyikan menu desktop */
+    }
+    .hamburger {
+        display: flex; /* Tampilkan tombol hamburger */
+    }
+
+    /* Atur tampilan menu saat menjadi menu mobile (setelah di-klik) */
+    #nav-menu {
+        position: absolute;
+        top: 70px; /* Sesuaikan dengan tinggi header Anda */
+        left: 0;
+        width: 100%;
+        background-color: var(--biru-tua);
+        
+        flex-direction: column; /* Susun link ke bawah */
+        align-items: center;
+        padding: 1rem 0;
+    }
+    
+    /* Class 'show' ini akan ditambahkan oleh JavaScript saat tombol di-klik */
+    #nav-menu.show {
+        display: flex;
+    }
+    
+    #nav-menu a {
+        margin: 1rem 0;
+        font-size: 1.2rem;
+    }
+
+    /* Mengubah layout grid di halaman Potensi & Perangkat Desa */
+    /* Buat class baru di HTML untuk ini, contoh: <div class="grid-container"> */
+    .grid-container {
+        grid-template-columns: 1fr; /* Paksa menjadi 1 kolom */
+    }
+    
+    /* Contoh penggunaan di potensi.html */
+    /* <div class="grid-container" style="display: grid; gap: 1.5rem; margin-top: 2rem;"> */
+    /* Hapus style display grid dari HTML dan pindahkan ke CSS agar lebih bersih */
+
+}
+
+
+/* Terapkan Media Query untuk layar PONSEL KECIL (lebar maksimal 480px) */
+@media (max-width: 480px) {
+    .container {
+        width: 95%; /* Beri sedikit lebih banyak ruang di layar sangat kecil */
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+    h2 {
+        font-size: 1.4rem;
+    }
+    
+    /* Atur ulang ukuran tombol */
+    .btn {
+        padding: 0.6rem 1.2rem;
+        width: 100%;
+        text-align: center;
+    }
+}

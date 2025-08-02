@@ -1,0 +1,212 @@
+/* ========================================= */
+/* ===   STYLE UNTUK KESELURUHAN ADMIN   === */
+/* ========================================= */
+
+/* --- Import Font & Variabel Warna --- */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
+
+:root {
+    --putih: #FFFFFF;
+    --biru-tua: #003366;
+    --biru-langit: #6699CC;
+    --abu-netral: #CCCCCC;
+    --abu-latar: #f4f4f8;
+    --teks-gelap: #333333;
+    --hijau-sukses: #28a745;
+    --merah-gagal: #dc3545;
+    --kuning-edit: #ffc107;
+}
+
+/* --- Reset & Aturan Dasar --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--abu-latar);
+    color: var(--teks-gelap);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* --- Halaman Login --- */
+.login-body {
+    background-color: var(--biru-tua);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.login-container {
+    max-width: 400px;
+    background: var(--putih);
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.login-container h2 {
+    color: var(--biru-tua);
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* --- Layout Utama Admin (Sidebar + Konten) --- */
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: var(--putih);
+    box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+    padding: 1.5rem 0;
+}
+.sidebar h3 {
+    padding: 0 1.5rem 1rem 1.5rem;
+    color: var(--biru-tua);
+    border-bottom: 1px solid #eee;
+}
+.sidebar a {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: var(--teks-gelap);
+    transition: all 0.2s ease-in-out;
+    border-left: 3px solid transparent;
+}
+.sidebar a:hover {
+    background: var(--abu-latar);
+    color: var(--biru-tua);
+    border-left: 3px solid var(--biru-langit);
+}
+
+.content {
+    flex-grow: 1;
+    padding: 2rem;
+    overflow-x: auto; /* Agar bisa scroll jika konten lebar */
+}
+
+/* --- Header di dalam Konten --- */
+.content .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+/* --- Tombol Umum --- */
+.btn {
+    display: inline-block;
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: var(--putih);
+    font-weight: bold;
+    transition: opacity 0.3s;
+}
+.btn:hover {
+    opacity: 0.9;
+}
+.btn-primary { background-color: var(--biru-tua); }
+.btn-edit { background-color: var(--hijau-sukses); padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+.btn-hapus { background-color: var(--merah-gagal); padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+
+/* --- Tabel --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--putih);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+table th, table td {
+    padding: 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+table thead {
+    background-color: var(--biru-tua);
+    color: var(--putih);
+}
+table tbody tr:nth-of-type(even) {
+    background-color: var(--abu-latar);
+}
+table td img {
+    max-width: 60px;
+    border-radius: 5px;
+}
+table td a {
+    margin-right: 5px;
+}
+
+/* --- Form --- */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="file"],
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--abu-netral);
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: 'Lato', sans-serif;
+}
+.form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 768px) {
+    .admin-wrapper {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        display: flex;
+        justify-content: space-around; /* Menyusun menu secara horizontal */
+        padding: 0.5rem 0;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .sidebar h3, .sidebar hr {
+        display: none; /* Sembunyikan judul & garis di mobile */
+    }
+    .sidebar a {
+        padding: 0.8rem 1rem;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+    }
+    .sidebar a:hover {
+        border-left: none;
+        border-bottom: 3px solid var(--biru-langit);
+    }
+
+    .content {
+        padding: 1.5rem;
+    }
+    .content .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .content .header .btn {
+        margin-top: 1rem;
+        width: 100%;
+        text-align: center;
+    }
+}

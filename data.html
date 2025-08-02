@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potensi Desa - Jatisari</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">DESA JATISARI</div>
+            <nav id="nav-menu">
+                <a href="index.html">Profil Desa</a>
+                <a href="potensi.html">Potensi</a>
+                <a href="peta.html">Peta</a>
+                <a href="data.html" class="active">Data</a>
+                <a href="perangkat.html">Perangkat Desa</a>
+                <a href="berita.html">Berita</a>
+            </nav>
+            <button class="hamburger" id="hamburger-button" aria-label="Buka Menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Data Kependudukan Desa</h1>
+
+            <div class="card">
+                <h2>Perbandingan Gender Penduduk</h2>
+                <canvas id="genderChart" width="400" height="200"></canvas>
+            </div>
+
+            <div class="card">
+                <h2>Rekap Penduduk Berdasarkan Usia (Bulanan)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bulan Rekap</th>
+                            <th>Kelompok Umur</th>
+                            <th>Jumlah</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Juli 2025</td>
+                            <td>0-5 Tahun (Balita)</td>
+                            <td>150</td>
+                        </tr>
+                        <tr>
+                            <td>Juli 2025</td>
+                            <td>6-17 Tahun (Anak & Remaja)</td>
+                            <td>400</td>
+                        </tr>
+                        <tr>
+                            <td>Juli 2025</td>
+                            <td>18-55 Tahun (Dewasa)</td>
+                            <td>1200</td>
+                        </tr>
+                        <tr>
+                            <td>Juli 2025</td>
+                            <td>> 55 Tahun (Lansia)</td>
+                            <td>350</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Data Rukun Tetangga (RT)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama RT</th>
+                            <th>Nama Kepala Dusun</th>
+                            <th>Total Penduduk</th>
+                            <th>Jumlah KK</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>RT 01 / RW 01</td>
+                            <td>Bapak Santoso</td>
+                            <td>250</td>
+                            <td>80</td>
+                        </tr>
+                        <tr>
+                            <td>RT 02 / RW 01</td>
+                            <td>Bapak Budi</td>
+                            <td>300</td>
+                            <td>95</td>
+                        </tr>
+                        <tr>
+                            <td>RT 03 / RW 01</td>
+                            <td>Bapak Agus</td>
+                            <td>280</td>
+                            <td>88</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/data-chart.js"></script>
+    <script src="js/script.js"></script>
